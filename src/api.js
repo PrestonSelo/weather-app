@@ -1,6 +1,6 @@
 const api_key = "S3L6F97DDP55UCF3SQGN6KHS8"; // free key
 
-const getData = async function getData(location) {
+const getData = async (location) => {
 	try {
 		const response = await fetch(`
 			https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=us&include=days%2Chours%2Ccurrent%2Calerts&key=${api_key}&contentType=json`);
