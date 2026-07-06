@@ -1,10 +1,10 @@
 const _createMainInfo = (data) => {
 	const today = data.days[0];
 	const cityText = data.address;
-	const temperatureText = today.temp;
+	const temperatureText = `${today.temp}°F`;
 	const conditionText = today.conditions;
-	const precipitationText = today.precip;
-	const windSpeedText = today.windspeed;
+	const precipitationText = `${today.precipprob}%`;
+	const windSpeedText = `${today.windspeed}Km/h`;
 
 	const mainDate = document.createElement("div");
 	mainDate.classList.add("main");
@@ -25,7 +25,7 @@ const _createMainInfo = (data) => {
 	const windSpeed = document.createElement("p");
 	windSpeed.textContent = windSpeedText;
 
-	mainDate.append(city, condition, precipitation, windSpeed);
+	mainDate.append(city, temperature, condition, precipitation, windSpeed);
 
 	return mainDate;
 };
@@ -39,9 +39,9 @@ const _createFutureInfo = (data) => {
 	for (let i = 0; i < futureDaysLength; i++) {
 		const day = data.days[i];
 		const dateToProcess = day.datetime;
-		const temperatureText = day.temp;
-		const precipitationText = day.precip;
-		const windSpeedText = day.windspeed;
+		const temperatureText = `${day.temp}°F`;
+		const precipitationText = `${day.precipprob}%`;
+		const windSpeedText = `${day.windspeed}Km/h`;
 
 		const date = document.createElement("div");
 		date.classList.add("date");
@@ -69,6 +69,7 @@ const _createFutureInfo = (data) => {
 
 const createApp = (data) => {
 	const body = document.querySelector("body");
+	body.innerHTML = "";
 	const app = document.createElement("div");
 	app.classList.add("app");
 
